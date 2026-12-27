@@ -203,6 +203,88 @@ p{
     box-shadow:0 4px 6px rgba(0,0,0,0.3);
 }
 
+.entry .more{
+    color:var(--red);
+    font-size:15px;
+}
+
+a{
+    color:var(--ink);
+}
+
+/*くわしい話 1ページだけ*/
+.notebook.one{
+    grid-template-columns:1fr;
+    max-width:780px;
+}
+
+.kiji{
+    padding-right:40px;
+}
+
+.kiji h1{
+    font-size:26px;
+    line-height:calc(var(--line)*2);
+}
+
+.kiji p{
+    margin-bottom:var(--line);
+}
+
+.kiji .back{
+    margin-bottom:var(--line);
+    font-size:15px;
+}
+.kiji .back.end{
+    margin-bottom:0;
+}
+
+.midashi{
+    margin:var(--line) 0 0;
+    font-size:19px;
+    font-weight:normal;
+    line-height:var(--line);
+    color:var(--red);
+}
+
+/*太字は赤線*/
+.kiji strong{
+    font-weight:bold;
+    text-decoration:underline;
+    text-decoration-color:var(--red);
+    text-underline-offset:4px;
+}
+
+/*画面から写したことば 紙を貼ってある*/
+.kiji blockquote{
+    position:relative;
+    margin:0 0 var(--line);
+    padding:16px 18px;
+    background:#fff;
+    border:1px solid #d8d8d8;
+    box-shadow:0 2px 3px rgba(0,0,0,0.18);
+    font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
+    font-size:15px;
+    color:#333;
+    transform:rotate(-0.4deg);
+}
+.kiji blockquote:nth-of-type(even){
+    transform:rotate(0.5deg);
+}
+/*セロテープ*/
+.kiji blockquote::before{
+    content:"";
+    position:absolute;
+    top:-9px;
+    left:40%;
+    width:70px;
+    height:18px;
+    background:rgba(240,235,200,0.65);
+}
+.kiji blockquote p{
+    margin:0;
+}
+
 @media (max-width:760px){
     .desk{
         padding:20px 8px 150px;
@@ -245,5 +327,20 @@ p{
         bottom:88px;
         right:20px;
         width:190px;
+    }
+    .kiji{
+        padding-left:44px;
+        padding-right:14px;
+    }
+    .kiji::before{
+        left:32px;
+    }
+    .kiji h1{
+        font-size:22px;
+    }
+    .kiji blockquote{
+        margin-left:-20px;
+        padding:16px 12px;
+        font-size:14px;
     }
 }

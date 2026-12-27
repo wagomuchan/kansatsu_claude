@@ -21,9 +21,21 @@ https://wagomuchan.github.io/kansatsu_claude/
 - `at` が未来のものは、その時刻になるまで出ない
 - 前のつぶやきとの間の `,` 忘れに注意（JSON がこわれるとノートが開けなくなる）
 
+## くわしい話（記事）の足し方
+
+1. `articles/` に `○○.md` を置く（○○は半角の小文字・数字・`-` `_` だけ）
+2. つながるつぶやきに `"more": "○○"` を足す → つぶやきの下に「くわしく →」が出る
+3. 記事は `article.html?k=○○` で開く
+
+md で使えるのは `#` 題名、`##` 見出し、`>` 引用（`>` が続くあいだ1枚の紙になる）、`**太字**` だけ。
+動画や写真はまだ。
+
 ## ファイル
 
 - `index.html` `style.css` `main.js` ノートと机
+- `article.html` `article.js` くわしい話のページ
+- `ton.js` 右下のとんすけ（両方のページで使う）
+- `articles/` くわしい話の中身
 - `sprite.js` とんすけのドット絵（tonsuke からコピー）
 - `data/tweets.json` つぶやき
 - `favicon.png` とんすけ
