@@ -319,6 +319,11 @@ a{
         right:-30px;
         bottom:40px;
     }
+    .ton{
+        position:absolute;
+        bottom:24px;
+    }
+    /*↑fixedだと本文にかぶる*/
     #ton{
         width:96px;
         height:96px;
