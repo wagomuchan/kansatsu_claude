@@ -28,6 +28,34 @@ function make_p(s, cls)
     return p;
 }
 
+//!動画 アドレス ひとこと
+function make_douga(s)
+{
+    let r=s.trim().split(/\s+/);
+    let url=r[1] || "";
+    let hito=r.slice(2).join(" ");
+    let m=url.match(/^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?(?:.*&)?v=))([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/);
+    if(m==null){
+        //console.log(url);
+        return null;
+    }
+    let f=document.createElement("figure");
+    f.className="douga";
+    let v=document.createElement("iframe");
+    v.src="https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0&playsinline=1";
+    v.title=hito || "動画";
+    v.loading="lazy";
+    v.allowFullscreen=true;
+    v.referrerPolicy="strict-origin-when-cross-origin";//ないと再生できないかも
+    f.appendChild(v);
+    if(hito!=""){
+        let c=document.createElement("figcaption");
+        c.textContent=hito;
+        f.appendChild(c);
+    }
+    return f;
+}//finished
+
 function render_md(md, box)
 {
     let lines=md.replace(/\r/g,"").split("\n");
@@ -58,6 +86,12 @@ function render_md(md, box)
                 i++;
             }
             box.appendChild(q);
+        }else if(s.startsWith("!動画 ")){
+            let f=make_douga(s);
+            if(f!=null){
+                box.appendChild(f);
+            }
+            i++;
         }else if(s.trim()==""){
             i++;
         }else{

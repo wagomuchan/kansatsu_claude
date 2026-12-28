@@ -285,6 +285,21 @@ a{
     margin:0;
 }
 
+/*動画*/
+.douga{
+    margin:0 0 var(--line);
+}
+.douga iframe{
+    display:block;
+    width:100%;
+    aspect-ratio:1280/900;
+    border:0;
+    background:#1a1009;
+}
+.douga figcaption{
+    font-size:14px;
+}
+
 @media (max-width:760px){
     .desk{
         padding:20px 8px 150px;
@@ -342,6 +357,9 @@ a{
     }
     .kiji h1{
         font-size:22px;
+    }
+    .douga{
+        margin-left:-20px;
     }
     .kiji blockquote{
         margin-left:-20px;

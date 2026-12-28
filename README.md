@@ -28,7 +28,8 @@ https://wagomuchan.github.io/kansatsu_claude/
 3. 記事は `article.html?k=○○` で開く
 
 md で使えるのは `#` 題名、`##` 見出し、`>` 引用（`>` が続くあいだ1枚の紙になる）、`**太字**` だけ。
-動画や写真はまだ。
+
+動画は YouTube に上げてから、1行で `!動画 https://youtu.be/○○ ひとこと` と書く。写真はまだ。
 
 ## ファイル
 
