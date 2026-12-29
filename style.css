@@ -112,6 +112,7 @@ p{
 .entry{
     position:relative;
     margin-bottom:var(--line);
+    overflow-wrap:anywhere;/*長い英字がはみ出ないように*/
 }
 /*時刻は余白に*/
 .entry .time{
