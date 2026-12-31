@@ -301,6 +301,23 @@ a{
     font-size:14px;
 }
 
+/*写真 はがきみたいに白ふち*/
+.shasin{
+    margin:0 0 var(--line);
+}
+.shasin img{
+    display:block;
+    width:100%;
+    height:auto;
+    padding:8px;
+    background:#fff;
+    border:1px solid #d8d8d8;
+    box-shadow:0 2px 3px rgba(0,0,0,0.18);
+}
+.shasin figcaption{
+    font-size:14px;
+}
+
 @media (max-width:760px){
     .desk{
         padding:20px 8px 150px;
@@ -359,7 +376,7 @@ a{
     .kiji h1{
         font-size:22px;
     }
-    .douga{
+    .douga, .shasin{
         margin-left:-20px;
     }
     .kiji blockquote{

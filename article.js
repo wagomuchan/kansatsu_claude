@@ -56,6 +56,34 @@ function make_douga(s)
     return f;
 }//finished
 
+//!写真 ファイル ひとこと
+function make_shasin(s)
+{
+    let r=s.trim().split(/\s+/);
+    let src=r[1] || "";
+    let hito=r.slice(2).join(" ");
+    if(/^photos\/[a-z0-9_-]+\.(jpg|png)$/.test(src)==false){
+        return null;
+    }
+    let f=document.createElement("figure");
+    f.className="shasin";
+    let a=document.createElement("a");
+    a.href=src;//押すと大きい
+    let g=document.createElement("img");
+    g.src=src;
+    g.alt=hito;
+    //g.loading="lazy";
+    //↑高さがずれる
+    a.appendChild(g);
+    f.appendChild(a);
+    if(hito!=""){
+        let c=document.createElement("figcaption");
+        c.textContent=hito;
+        f.appendChild(c);
+    }
+    return f;
+}
+
 function render_md(md, box)
 {
     let lines=md.replace(/\r/g,"").split("\n");
@@ -88,6 +116,12 @@ function render_md(md, box)
             box.appendChild(q);
         }else if(s.startsWith("!動画 ")){
             let f=make_douga(s);
+            if(f!=null){
+                box.appendChild(f);
+            }
+            i++;
+        }else if(s.startsWith("!写真 ")){
+            let f=make_shasin(s);
             if(f!=null){
                 box.appendChild(f);
             }

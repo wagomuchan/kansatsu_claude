@@ -29,7 +29,9 @@ https://wagomuchan.github.io/kansatsu_claude/
 
 md で使えるのは `#` 題名、`##` 見出し、`>` 引用（`>` が続くあいだ1枚の紙になる）、`**太字**` だけ。
 
-動画は YouTube に上げてから、1行で `!動画 https://youtu.be/○○ ひとこと` と書く。写真はまだ。
+動画は YouTube に上げてから、1行で `!動画 https://youtu.be/○○ ひとこと` と書く。
+
+写真は `photos/` に置いて（名前は半角の小文字・数字・`-` `_` だけ、jpg か png）、1行で `!写真 photos/○○.jpg ひとこと` と書く。ひとことの頭に「当時の写真」「記録の再生」「動かし直し」のどれかを付ける。
 
 ## ファイル
 
@@ -37,6 +39,7 @@ md で使えるのは `#` 題名、`##` 見出し、`>` 引用（`>` が続く�
 - `article.html` `article.js` くわしい話のページ
 - `ton.js` 右下のとんすけ（両方のページで使う）
 - `articles/` くわしい話の中身
+- `photos/` 記事の写真
 - `sprite.js` とんすけのドット絵（tonsuke からコピー）
 - `data/tweets.json` つぶやき
 - `favicon.png` とんすけ
